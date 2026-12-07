@@ -1,6 +1,7 @@
 # Lerna: the AI study terminal for students
 
-**1st place at the HSIC 2026 final** (Universitatea Româno-Americană, Bucharest, 5 December 2026).
+> 🏆 **Grand Prize, HSIC 2026. 1st place out of 449 teams.**
+> We won the national final at Universitatea Româno-Americană, Bucharest, on 5 December 2026, with a live demo of the real device in front of the jury.
 
 Lerna is a desk terminal for high-school students: a screen, two stereo speakers, a microphone, a D-pad and two buttons. You hold **A** and talk. It learns from photos of your lessons, quizzes you out loud, keeps your agenda, alarms and timers, plays music, and has a few games for breaks. No phone on the desk, no social feed.
 
