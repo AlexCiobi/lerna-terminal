@@ -1,0 +1,1 @@
+{ "name": "lerna-schema", "private": true, "scripts": { "still": "remotion still src/index.ts Schema out/schema_butoane.png --scale=2" } }

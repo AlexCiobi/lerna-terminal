@@ -1,0 +1,16 @@
+[project]
+name = "hsic-server"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.3.0",
+    "edge-tts>=7.3.1",
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "pillow>=13.0.0",
+    "pytest>=9.1.1",
+    "python-multipart>=0.0.32",
+    "uvicorn[standard]>=0.54.0",
+    "websockets>=17.3",
+    "yt-dlp>=2026.10.26",
+]

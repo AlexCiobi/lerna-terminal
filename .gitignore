@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+server/.env
+server/data/
+sim/dist/
+**/secrets.h

@@ -1,0 +1,353 @@
+{
+ "parts": {
+  "carcasa": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 153.29,
+   "print_size": [
+    180.0,
+    101.9,
+    68.6
+   ],
+   "overhang_mm2": 1231.4,
+   "flat_ceiling_mm2": 816.9,
+   "triangles": 131438
+  },
+  "capac_spate": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 38.11,
+   "print_size": [
+    180.0,
+    88.0,
+    5.0
+   ],
+   "overhang_mm2": 8.7,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 14388
+  },
+  "rama_ecran": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 1.86,
+   "print_size": [
+    56.0,
+    44.0,
+    3.2
+   ],
+   "overhang_mm2": 1.9,
+   "flat_ceiling_mm2": 1.9,
+   "triangles": 2320
+  },
+  "suport_butoane": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.97,
+   "print_size": [
+    28.1,
+    28.8,
+    3.2
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 1996
+  },
+  "inel_grila_stanga": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.62,
+   "print_size": [
+    45.9,
+    45.9,
+    2.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 2586
+  },
+  "inel_grila_dreapta": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.62,
+   "print_size": [
+    45.9,
+    45.9,
+    2.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 2586
+  },
+  "logo_lerna": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.14,
+   "print_size": [
+    39.9,
+    12.3,
+    0.8
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 5568
+  },
+  "buton_sus": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "buton_jos": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "buton_stanga": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "buton_dreapta": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "picior_1": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.26,
+   "print_size": [
+    10.0,
+    10.0,
+    5.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 668
+  },
+  "picior_2": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.26,
+   "print_size": [
+    10.0,
+    10.0,
+    5.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 668
+  },
+  "picior_3": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.26,
+   "print_size": [
+    10.0,
+    10.0,
+    5.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 668
+  },
+  "picior_4": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.26,
+   "print_size": [
+    10.0,
+    10.0,
+    5.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 668
+  },
+  "test_ecran": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 3.12,
+   "print_size": [
+    57.3,
+    52.0,
+    6.2
+   ],
+   "overhang_mm2": 19.6,
+   "flat_ceiling_mm2": 19.6,
+   "triangles": 1916
+  },
+  "test_cruce": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 2.0,
+   "print_size": [
+    28.0,
+    26.0,
+    9.4
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4060
+  },
+  "test_suport_cruce": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.97,
+   "print_size": [
+    28.1,
+    28.8,
+    3.2
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 1996
+  },
+  "test_microfon": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.65,
+   "print_size": [
+    18.0,
+    18.0,
+    2.4
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 2728
+  },
+  "test_gauri": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 6.33,
+   "print_size": [
+    85.2,
+    73.0,
+    2.4
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 37516
+  },
+  "test_tavita_esp32": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.77,
+   "print_size": [
+    31.1,
+    12.0,
+    7.6
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 28
+  },
+  "test_difuzor": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 1.59,
+   "print_size": [
+    52.0,
+    52.0,
+    1.6
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 2048
+  },
+  "test_buton_sus": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "test_buton_jos": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "test_buton_stanga": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  },
+  "test_buton_dreapta": {
+   "open_edges": 0,
+   "status": "Error.NoError",
+   "volume_cm3": 0.34,
+   "print_size": [
+    9.6,
+    9.6,
+    7.0
+   ],
+   "overhang_mm2": 0.0,
+   "flat_ceiling_mm2": 0.0,
+   "triangles": 4196
+  }
+ },
+ "clashes": [],
+ "plates": {
+  "1": "Carcasa (crem)",
+  "2": "Capac spate si piese interioare (crem)",
+  "3": "Rama ecran, cruce, picioare (negru)",
+  "4": "Logo (portocaliu)",
+  "5": "TEST de potrivire, printeaza-l primul (crem)"
+ },
+ "surface": [],
+ "chamber_stanga_cm3": 207.5,
+ "chamber_dreapta_cm3": 207.5
+}

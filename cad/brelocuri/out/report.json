@@ -1,0 +1,71 @@
+{
+  "A": {
+    "mm": [
+      56.0,
+      28.0
+    ],
+    "pe_pat": 27,
+    "grame": {
+      "alb": 3.77,
+      "portocaliu": 0.17
+    }
+  },
+  "B": {
+    "mm": [
+      58.0,
+      18.6
+    ],
+    "pe_pat": 41,
+    "grame": {
+      "alb": 1.86,
+      "portocaliu": 0.25
+    }
+  },
+  "C": {
+    "mm": [
+      40.0,
+      40.0
+    ],
+    "pe_pat": 24,
+    "grame": {
+      "alb": 3.07,
+      "portocaliu": 0.11
+    }
+  },
+  "D": {
+    "mm": [
+      52.4,
+      24.8
+    ],
+    "pe_pat": 30,
+    "grame": {
+      "alb": 1.98,
+      "portocaliu": 0.53,
+      "negru": 0.0
+    }
+  },
+  "E": {
+    "mm": [
+      35.0,
+      35.0
+    ],
+    "pe_pat": 32,
+    "grame": {
+      "alb": 1.64,
+      "portocaliu": 0.34,
+      "negru": 0.0
+    }
+  },
+  "F": {
+    "mm": [
+      52.4,
+      24.8
+    ],
+    "pe_pat": 30,
+    "grame": {
+      "alb": 0.0,
+      "portocaliu": 0.53,
+      "negru": 1.98
+    }
+  }
+}

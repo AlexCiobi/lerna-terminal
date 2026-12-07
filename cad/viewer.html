@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lerna 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #efe8dd; font-family: -apple-system, system-ui, sans-serif; overflow: hidden; }
+  #c { width: 100vw; height: 100vh; display: block; }
+  #bar { position: fixed; left: 16px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #bar button { border: 0; border-radius: 8px; padding: 7px 11px; background: #2a2622; color: #f5efe6; font-size: 13px; cursor: pointer; }
+  #bar button.on { background: #f07a32; }
+  #title { position: fixed; left: 18px; bottom: 14px; color: #2a2622; font-weight: 700; font-size: 15px; }
+  #step { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(760px, 92vw); background: #2a2622ee; color: #f5efe6;
+    border-radius: 14px; padding: 14px 18px; display: none; box-shadow: 0 6px 24px #0003; }
+  #step h2 { margin: 0 0 6px; font-size: 17px; } #step h2 span { color: #f07a32; }
+  #step p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+  #step .nav { display: flex; gap: 8px; align-items: center; }
+  #step button { border: 0; border-radius: 8px; padding: 8px 14px; background: #f07a32; color: #fff; font-size: 14px; cursor: pointer; font-weight: 600; }
+  #step button.sec { background: #4a433c; }
+  #step .dots { margin-left: auto; font-size: 13px; opacity: .8; }
+</style>
+<script type="importmap">{"imports": {"three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar"></div>
+<div id="title"></div>
+<div id="step"><h2></h2><p></p><div class="nav"><button class="sec" id="prev">◀ Înapoi</button><button class="sec" id="again">⟳ Arată din nou</button><button id="next">Următorul ▶</button><span class="dots"></span></div></div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const q = new URLSearchParams(location.search);
+const TILT = 15 * Math.PI / 180;
+const NOUT = new THREE.Vector3(0, -Math.cos(TILT), Math.sin(TILT));
+const VIEWS = {
+  fata: { cam: [-300, -420, 190], label: "Față", bought: ["~ecran", "~buton_A_panou", "~buton_B_panou"] },
+  spate: { cam: [260, 420, 170], label: "Spate", bought: ["~esp32", "~mufa_dc", "~intrerupator"] },
+  interior: { cam: [420, -60, 260], label: "Interior (jumătatea dreaptă scoasă)", bought: "all", cut: true },
+  dinspre_spate: { cam: [70, 300, 30], label: "Fața văzută din interior (fără capac)", bought: "all", hide: ["capac_spate", "~intrerupator", "~mufa_dc"] },
+  explodat: { cam: [-430, -330, 230], label: "Piese desfăcute", bought: "all", explode: true },
+};
+const OUTWARD = { rama_ecran: 70, inel_grila_stanga: 70, inel_grila_dreapta: 70, buton_sus: 50, buton_jos: 50,
+  buton_stanga: 50, buton_dreapta: 50, "~buton_A_panou": 50, "~buton_B_panou": 50, "~ecran": -30,
+  "~comutatoare": -30, suport_butoane: -55, "~difuzor_stanga": -45, "~difuzor_dreapta": -45, "~microfon": -25 };
+function offset(name) {
+  if (name === "logo_lerna") return new THREE.Vector3(0, 0, 35);
+  if (["capac_spate", "~mufa_dc", "~intrerupator"].includes(name)) return new THREE.Vector3(0, 100, 0);
+  if (["~esp32", "~pam8610"].includes(name)) return new THREE.Vector3(0, 40, 0);
+  if (name === "~coborator") return new THREE.Vector3(-45, 0, 0);
+  if (name.startsWith("picior")) return new THREE.Vector3(0, 0, -30);
+  return NOUT.clone().multiplyScalar(OUTWARD[name] || 0);
+}
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#efe8dd");
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 5000);
+camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 38, 44);
+controls.enableDamping = true;
+const key = new THREE.DirectionalLight(0xffffff, 2.0);
+key.position.set(-200, -300, 360);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -250, right: 250, top: 250, bottom: -250, near: 10, far: 1200 });
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xfffaf0, 0xd8cbb8, 0.7));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.2 }));
+ground.position.z = -3.01;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.3);
+const manifest = await (await fetch("out/view/manifest.json?v=" + Date.now())).json();
+const loader = new STLLoader();
+const meshes = {};
+await Promise.all(manifest.map(async (m) => {
+  const geo = await loader.loadAsync("out/view/" + m.file + "?v=" + Date.now());
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  const printed = !m.bought;
+  const mat = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: printed ? 0.6 : 0.4, metalness: printed ? 0 : 0.2,
+    clearcoat: printed ? 0.1 : 0, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.userData = m;
+  scene.add(mesh);
+  meshes[m.name] = mesh;
+}));
+
+function show(v) {
+  const view = VIEWS[v];
+  for (const [name, mesh] of Object.entries(meshes)) {
+    const bought = mesh.userData.bought;
+    mesh.visible = !bought || view.bought === "all" || view.bought.includes(name);
+    if (view.hide && view.hide.includes(name)) mesh.visible = false;
+    if (view.cut && mesh.geometry.boundingBox.min.x > 0) mesh.visible = false;   // wholly in the removed half
+    mesh.position.copy(view.explode ? offset(name) : new THREE.Vector3());
+    mesh.material.clippingPlanes = view.cut ? [clip] : [];
+    const ghost = view.explode && name === "carcasa";
+    mesh.material.transparent = ghost;
+    mesh.material.opacity = ghost ? 0.28 : 1;
+    mesh.material.depthWrite = !ghost;
+  }
+  camera.position.set(...view.cam).multiplyScalar(0.8).add(new THREE.Vector3(0, 38, 44));
+  controls.target.set(0, view.explode ? 48 : 38, 44);
+  controls.update();
+  document.getElementById("title").textContent = "Lerna, " + view.label.toLowerCase();
+  document.querySelectorAll("#bar button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+}
+const bar = document.getElementById("bar");
+for (const [k, v] of Object.entries(VIEWS)) {
+  const b = document.createElement("button");
+  b.textContent = v.label.split(" (")[0];
+  b.dataset.v = k;
+  b.onclick = () => { panel.style.display = "none"; anim = null; show(k); };
+  bar.appendChild(b);
+}
+
+// ---------------------------------------------------------------- assembly, step by step
+const IN = NOUT.clone().multiplyScalar(-1);
+const CAM = { fata: [-300, -420, 190], spate_int: [90, 330, 60], spate: [260, 420, 170], jos: [-260, -300, -160] };
+const STEPS = [
+  { t: "Carcasa goală", d: "Pornim de la carcasa printată (platoul 1). Toate piesele se pun pe rând, în ordinea de mai jos.", parts: [], cam: "fata" },
+  { t: "Fața, din exterior", d: "Rama neagră a ecranului (4 știfturi în cele 4 găuri înfundate), cele 2 inele de grilă și literele „lerna” pe capac. Câte o picătură de adeziv secundar.",
+    parts: ["rama_ecran", "inel_grila_stanga", "inel_grila_dreapta", "logo_lerna"], cam: "fata", from: (n) => n === "logo_lerna" ? new THREE.Vector3(0, 0, 40) : NOUT.clone().multiplyScalar(60) },
+  { t: "Picioarele", d: "Cele 4 picioare negre sub carcasă, câte o picătură de adeziv secundar.",
+    parts: ["picior_1", "picior_2", "picior_3", "picior_4"], cam: "jos", from: () => new THREE.Vector3(0, 0, -35) },
+  { t: "Capacele crucii, din interior", d: "Carcasa cu fața în jos pe masă. Cele 4 capace negre intră în găuri din interior: partea subțire iese prin față, gulerul lat rămâne în spate. Nu se lipesc.",
+    parts: ["buton_sus", "buton_jos", "buton_stanga", "buton_dreapta"], cam: "spate_int", from: () => IN.clone().multiplyScalar(45) },
+  { t: "Suportul crucii", d: "Cele 4 butoane mici 6 × 6 în suport, cu picioarele prin fante, firele lipite pe spate. Suportul se pune peste capace și se prinde cu 4 șuruburi M2,5 × 6. Din acest moment capacele sunt prinse și fac clic.",
+    parts: ["~comutatoare", "suport_butoane"], cam: "spate_int", from: () => IN.clone().multiplyScalar(55) },
+  { t: "Butoanele A și B", d: "A (roșu) și B (negru) intră din față prin găurile de 12,6 mm, piulița se strânge din spate. Lipește firele înainte, e mai ușor.",
+    parts: ["~buton_A_panou", "~buton_B_panou"], cam: "fata", from: () => NOUT.clone().multiplyScalar(55) },
+  { t: "Ecranul", d: "Culcat, cu pinii în stânga privit din față, apăsat din spate până intră sticla în deschidere și lipiturile în șanț. 2-3 picături de lipici cald pe nervura de sus și pe cea de jos.",
+    parts: ["~ecran"], cam: "spate_int", from: () => IN.clone().multiplyScalar(50) },
+  { t: "Microfonul", d: "Firele lipite înainte. Capsula rotundă în locașul de sub capac, sub cele 7 găuri, plăcuța spre față. Lipici cald în jurul capsulei, nu în găuri.",
+    parts: ["~microfon"], cam: "spate_int", from: () => new THREE.Vector3(0, 0, -30) },
+  { t: "Difuzoarele", d: "Bandă de spumă de 1 mm pe inel, difuzorul cu fața spre grilă, 4 șuruburi M3 × 8 la fiecare. Firele prin fanta ovală spre amplificator, apoi fanta astupată cu lipici cald.",
+    parts: ["~difuzor_stanga", "~difuzor_dreapta"], cam: "spate_int", from: () => IN.clone().multiplyScalar(60) },
+  { t: "ESP32 și amplificatorul", d: "ESP32 întors, cu pinii în sus, pe spuma de 3 mm din tăviță, cu USB-ul spre spate. PAM8610 în tăvița lui, cu bandă dublu adezivă.",
+    parts: ["~esp32", "~pam8610"], cam: "spate_int", from: () => new THREE.Vector3(0, 80, 25) },
+  { t: "Coborâtorul LM2596", d: "Reglat întâi la 5,0 V. Stă în picioare pe peretele din dreapta, cu marginea de jos pe raftul mic, între cele 2 opritoare, lipit cu spumă de 2-3 mm.",
+    parts: ["~coborator"], cam: "spate_int", from: () => new THREE.Vector3(-40, 60, 0) },
+  { t: "Capacul din spate", d: "Mufa DC prin gaura de 12, cu piulița strânsă din afară; întrerupătorul apăsat din afară până se prind clemele. Bandă de spumă pe muchia pereților camerelor, apoi capacul cu 8 șuruburi M3 × 12. Gata!",
+    parts: ["capac_spate", "~mufa_dc", "~intrerupator"], cam: "spate", from: () => new THREE.Vector3(0, 110, 0) },
+];
+const panel = document.getElementById("step");
+let stepNo = 0, anim = null;
+function camTo(k) {
+  const tgt = new THREE.Vector3(0, 38, 26);   // a bit low, so the box sits above the step panel
+  camera.position.set(...CAM[k]).multiplyScalar(1.0).add(tgt);
+  controls.target.copy(tgt);
+  controls.update();
+}
+function assembly(k, moveCam = true) {
+  stepNo = Math.max(0, Math.min(STEPS.length - 1, k));
+  const placed = new Set(STEPS.slice(0, stepNo).flatMap((s) => s.parts));
+  const cur = STEPS[stepNo];
+  for (const [name, mesh] of Object.entries(meshes)) {
+    mesh.material.clippingPlanes = [];
+    mesh.material.transparent = false; mesh.material.opacity = 1; mesh.material.depthWrite = true;
+    mesh.visible = name === "carcasa" || placed.has(name) || cur.parts.includes(name);
+    mesh.position.set(0, 0, 0);
+  }
+  const t0 = performance.now();
+  anim = cur.parts.length ? { t0, parts: cur.parts.map((n) => [meshes[n], cur.from(n)]).filter(([m]) => m) } : null;
+  if (moveCam) camTo(cur.cam);
+  panel.style.display = "block";
+  panel.querySelector("h2").innerHTML = `<span>Pasul ${stepNo} din ${STEPS.length - 1}</span> · ${cur.t}`;
+  panel.querySelector("p").textContent = cur.d;
+  panel.querySelector(".dots").textContent = "săgețile ← → de pe tastatură merg și ele";
+  document.getElementById("prev").disabled = stepNo === 0;
+  document.getElementById("next").textContent = stepNo === STEPS.length - 1 ? "De la început ⟲" : "Următorul ▶";
+  document.getElementById("title").textContent = "Lerna, asamblare";
+  document.querySelectorAll("#bar button").forEach((b) => b.classList.toggle("on", b.dataset.v === "asamblare"));
+}
+function tick() {
+  if (!anim) return;
+  const u = Math.min(1, (performance.now() - anim.t0 - 300) / 1400);
+  const e = u <= 0 ? 0 : 1 - Math.pow(1 - u, 3);
+  for (const [m, off] of anim.parts) m.position.copy(off).multiplyScalar(1 - e);
+  if (u >= 1) anim = null;
+}
+document.getElementById("next").onclick = () => assembly(stepNo === STEPS.length - 1 ? 0 : stepNo + 1);
+document.getElementById("prev").onclick = () => assembly(stepNo - 1);
+document.getElementById("again").onclick = () => assembly(stepNo, false);
+addEventListener("keydown", (e) => {
+  if (panel.style.display !== "block") return;
+  if (e.key === "ArrowRight") assembly(stepNo + 1);
+  if (e.key === "ArrowLeft") assembly(stepNo - 1);
+});
+{
+  const b = document.createElement("button");
+  b.textContent = "Asamblare pas cu pas";
+  b.dataset.v = "asamblare";
+  b.onclick = () => assembly(0);
+  bar.appendChild(b);
+}
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+if (q.get("view") === "asamblare") assembly(+(q.get("step") || 0)); else show(q.get("view") || "fata");
+if (q.get("bar") === "0") bar.style.display = "none";
+(function loop() { tick(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+window.__ready = true;
+</script>
+</body>
+</html>
